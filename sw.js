@@ -1,5 +1,5 @@
 // Jar Safari: çevrimdışı çalışma. Önce ağ (yeni sürüm hemen gelir), ağ yoksa önbellek.
-const AD = 'jarsafari-0.48.3';
+const AD = 'jarsafari-0.48.4';
 const DOSYALAR = ['./', 'manifest.webmanifest', 'apple-touch-icon.png', 'ikon-192.png', 'ikon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(AD).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(a => a !== AD).map(a => caches.delete(a)))).then(() => self.clients.claim())); });
